@@ -48,7 +48,12 @@ export default fp(
     });
 
     await app.register(underPressure, {
-      maxEventLoopDelay: config.NODE_ENV === 'test' ? 0 : 1000,
+      // 0 disables the event-loop pressure check. Serverless invocations start
+      // on a cold lambda where module loading can block the loop for >1s, which
+      // trips the check and fails healthy requests with a spurious 503. The
+      // check is only meaningful for long-lived, warmed-up processes.
+      maxEventLoopDelay:
+        process.env.VERCEL || config.NODE_ENV === 'test' ? 0 : 1000,
       maxHeapUsedBytes: 0,
       maxRssBytes: 0,
       retryAfter: 5,

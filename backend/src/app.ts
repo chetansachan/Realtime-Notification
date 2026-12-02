@@ -55,7 +55,10 @@ export async function buildApp(options: BuildAppOptions = {}) {
           ],
           censor: '[redacted]',
         },
-        ...(config.NODE_ENV === 'production'
+        // pino-pretty is a local-development transport. It is intentionally
+        // not bundled with a Vercel Function, where structured JSON logs are
+        // captured by the platform instead.
+        ...(config.NODE_ENV === 'production' || process.env.VERCEL
           ? {}
           : {
               transport: {
