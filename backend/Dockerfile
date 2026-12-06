@@ -17,6 +17,8 @@ RUN npm ci --omit=dev && npm cache clean --force
 COPY --from=build /app/dist ./dist
 COPY --from=build /app/src/db/migrations ./migrations
 COPY public ./public
+COPY start.sh ./start.sh
+RUN chmod +x ./start.sh
 USER node
 EXPOSE 3000
-CMD ["node", "dist/src/server.js"]
+CMD ["./start.sh"]
