@@ -1,5 +1,10 @@
 # Real-time Notification Service
 
+**Live:** <https://realtime-notification-web.onrender.com> · **API:** <https://realtime-notification-api.onrender.com>
+
+Hosted on Render's free tier - the first request after the service has been idle takes about 30 seconds to wake.
+
+
 A standalone, multi-tenant service that other applications call to say *"tell this user (or group)
 something"*. It stores every notification durably, pushes it to every open browser or device in
 real time — even when that connection lives on a different API instance — optionally emails or
