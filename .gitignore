@@ -6,6 +6,7 @@ coverage/
 *.log
 **/test/.infra.json
 .DS_Store
+/.commandcode/
 
 # History generator scripts & temp backup
 generate-history.js
